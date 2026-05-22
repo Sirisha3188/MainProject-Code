@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | NeoCardio AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #050d1a;
+      --panel: #0a1628;
+      --card: #0f1e35;
+      --border: rgba(0,200,180,0.15);
+      --teal: #00c8b4;
+      --teal-dim: rgba(0,200,180,0.1);
+      --teal-glow: rgba(0,200,180,0.3);
+      --text: #e8f0fe;
+      --muted: rgba(232,240,254,0.5);
+      --font: 'DM Sans', sans-serif;
+      --serif: 'DM Serif Display', serif;
+    }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      padding: 40px 20px;
+    }
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background-image:
+        linear-gradient(rgba(0,200,180,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,180,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index:0;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove { from{background-position:0 0} to{background-position:40px 40px} }
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.6s ease-out;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    .reg-header {
+      padding: 40px 50px 30px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand-icon {
+      width: 56px; height: 56px;
+      background: var(--teal-dim);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: var(--teal);
+      flex-shrink: 0;
+    }
+    .reg-header h1 {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      color: var(--text);
+    }
+    .reg-header p { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    .reg-body {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+    }
+    .reg-side {
+      padding: 40px 35px;
+      background: linear-gradient(160deg, #071224, #0a1628);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .info-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 28px;
+    }
+    .info-icon {
+      width: 40px; height: 40px;
+      background: var(--teal-dim);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal);
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+    .info-text h4 { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .info-text p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .reg-form { padding: 40px 45px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field-group { margin-bottom: 20px; }
+    .field-group label {
+      display: block;
+      font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    .field-wrap { position: relative; }
+    .field-wrap i {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--teal); font-size: 0.85rem;
+    }
+    .field-wrap input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px 13px 40px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.3s;
+    }
+    .field-wrap input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-dim);
+    }
+    .field-wrap input::placeholder { color: rgba(232,240,254,0.2); }
+    .btn-main {
+      width: 100%;
+      padding: 15px;
+      background: var(--teal);
+      color: #050d1a;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-main:hover {
+      background: #00e5cf;
+      box-shadow: 0 8px 25px rgba(0,200,180,0.4);
+      transform: translateY(-2px);
+    }
+    .login-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .login-link a { color: var(--teal); text-decoration: none; font-weight: 600; }
+    .login-link a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="reg-header">
+      <div class="brand-icon"><i class="fas fa-baby"></i></div>
+      <div>
+        <h1>Create your account</h1>
+        <p>Join NeoCardio AI — Advanced Neonatal Cardiac Detection System</p>
+      </div>
+    </div>
+    <div class="reg-body">
+      <div class="reg-side">
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-shield-heart"></i></div>
+          <div class="info-text">
+            <h4>Secure & Private</h4>
+            <p>Your data is protected with industry-standard encryption protocols.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-brain"></i></div>
+          <div class="info-text">
+            <h4>AI-Powered Detection</h4>
+            <p>Access 5+ statistical ML models trained on real clinical datasets.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="info-text">
+            <h4>Real-time Analytics</h4>
+            <p>Instant prediction results with 98.4% accuracy rating.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-file-medical"></i></div>
+          <div class="info-text">
+            <h4>IEEE Published</h4>
+            <p>Research backed by peer-reviewed IEEE Transaction on Machine Learning.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reg-form">
+        <form method="POST">
+          {% csrf_token %}
+          <div class="field-group">
+            <label>Full Name</label>
+            <div class="field-wrap">
+              <i class="fas fa-user"></i>
+              <input type="text" name="username" placeholder="Dr. John Smith" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Email Address</label>
+              <div class="field-wrap">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="email" placeholder="doctor@hospital.com" required>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Password</label>
+              <div class="field-wrap">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" placeholder="Secure password" required>
+              </div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Mobile Number</label>
+              <div class="field-wrap">
+                <i class="fas fa-phone"></i>
+                <input type="number" name="phoneno" placeholder="+91 9876543210" required>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Country</label>
+              <div class="field-wrap">
+                <i class="fas fa-globe"></i>
+                <input type="text" name="country" placeholder="India" required>
+              </div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>State</label>
+              <div class="field-wrap">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" name="state" placeholder="Telangana" required>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>City</label>
+              <div class="field-wrap">
+                <i class="fas fa-city"></i>
+                <input type="text" name="city" placeholder="Hyderabad" required>
+              </div>
+            </div>
+          </div>
+          <button type="submit" name="submit" class="btn-main">
+            <i class="fas fa-user-check"></i> Create Account
+          </button>
+        </form>
+        <div class="login-link">
+          Already registered? <a href="{% url 'login' %}">Sign in here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

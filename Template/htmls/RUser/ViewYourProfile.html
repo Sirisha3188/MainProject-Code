@@ -1,0 +1,129 @@
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+<style>
+  .profile-wrap { max-width: 700px; margin: 0 auto; }
+  .profile-header {
+    display: flex; align-items: center; gap: 24px;
+    background: #0a1628;
+    border: 1px solid rgba(0,200,180,0.15);
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-bottom: 20px;
+  }
+  .avatar {
+    width: 80px; height: 80px;
+    background: rgba(0,200,180,0.1);
+    border: 2px solid rgba(0,200,180,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: #00c8b4;
+    flex-shrink: 0;
+  }
+  .profile-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem; color: #e8f0fe; margin: 0;
+  }
+  .profile-header p { color: rgba(232,240,254,0.5); font-size: 0.85rem; margin: 5px 0 0; }
+  .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .profile-field {
+    background: #0a1628;
+    border: 1px solid rgba(0,200,180,0.12);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex; align-items: center; gap: 16px;
+    transition: all 0.3s;
+  }
+  .profile-field:hover {
+    border-color: rgba(0,200,180,0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  }
+  .field-icon {
+    width: 42px; height: 42px;
+    background: rgba(0,200,180,0.1);
+    border: 1px solid rgba(0,200,180,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #00c8b4; font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .field-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: rgba(232,240,254,0.4);
+    margin-bottom: 5px;
+  }
+  .field-val { font-size: 1rem; color: #e8f0fe; font-weight: 500; }
+  .profile-note {
+    background: rgba(0,200,180,0.05);
+    border: 1px dashed rgba(0,200,180,0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 0.82rem;
+    color: rgba(232,240,254,0.5);
+    text-align: center;
+  }
+  .profile-note i { color: #00c8b4; margin-right: 6px; }
+</style>
+
+<div class="profile-wrap">
+  <div class="profile-header">
+    <div class="avatar"><i class="fas fa-user-shield"></i></div>
+    <div>
+      <h2>Clinical Identity</h2>
+      <p>Authorized NeoCardio AI Medical Intelligence User</p>
+    </div>
+  </div>
+  <div class="profile-grid">
+    <div class="profile-field">
+      <div class="field-icon"><i class="fas fa-fingerprint"></i></div>
+      <div>
+        <div class="field-label">Username</div>
+        <div class="field-val">{{object.username}}</div>
+      </div>
+    </div>
+    <div class="profile-field">
+      <div class="field-icon"><i class="fas fa-envelope"></i></div>
+      <div>
+        <div class="field-label">Email Address</div>
+        <div class="field-val">{{object.email}}</div>
+      </div>
+    </div>
+    <div class="profile-field">
+      <div class="field-icon"><i class="fas fa-phone-alt"></i></div>
+      <div>
+        <div class="field-label">Mobile Number</div>
+        <div class="field-val">{{object.phoneno}}</div>
+      </div>
+    </div>
+    <div class="profile-field">
+      <div class="field-icon"><i class="fas fa-globe"></i></div>
+      <div>
+        <div class="field-label">Country</div>
+        <div class="field-val">{{object.country}}</div>
+      </div>
+    </div>
+    <div class="profile-field">
+      <div class="field-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <div>
+        <div class="field-label">State</div>
+        <div class="field-val">{{object.state}}</div>
+      </div>
+    </div>
+    <div class="profile-field">
+      <div class="field-icon"><i class="fas fa-city"></i></div>
+      <div>
+        <div class="field-label">City</div>
+        <div class="field-val">{{object.city}}</div>
+      </div>
+    </div>
+  </div>
+  <div class="profile-note">
+    <i class="fas fa-shield-alt"></i>
+    All medical data associated with this profile is encrypted and stored in compliance with clinical protocols.
+  </div>
+</div>
+{% endblock %}

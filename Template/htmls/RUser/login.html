@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | NeoCardio AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #050d1a;
+      --panel: #0a1628;
+      --card: #0f1e35;
+      --border: rgba(0,200,180,0.15);
+      --teal: #00c8b4;
+      --teal-dim: rgba(0,200,180,0.12);
+      --teal-glow: rgba(0,200,180,0.3);
+      --amber: #f59e0b;
+      --text: #e8f0fe;
+      --muted: rgba(232,240,254,0.5);
+      --font: 'DM Sans', sans-serif;
+      --serif: 'DM Serif Display', serif;
+    }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      overflow: hidden;
+      color: var(--text);
+    }
+    /* Animated background grid */
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background-image:
+        linear-gradient(rgba(0,200,180,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,180,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index:0;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove { from{background-position:0 0} to{background-position:40px 40px} }
+
+    /* Left panel */
+    .left-panel {
+      width: 45%;
+      background: linear-gradient(160deg, #071224 0%, #0a1628 60%, #0d1f38 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 50px;
+      position: relative;
+      z-index: 1;
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .left-panel::after {
+      content:'';
+      position:absolute;
+      bottom:-100px; right:-100px;
+      width:400px; height:400px;
+      border-radius:50%;
+      background: radial-gradient(circle, rgba(0,200,180,0.1) 0%, transparent 70%);
+      pointer-events:none;
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .brand-icon {
+      width: 80px; height: 80px;
+      background: var(--teal-dim);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: var(--teal);
+      margin: 0 auto 20px;
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%,100%{transform:scale(1); box-shadow:0 0 0 0 var(--teal-glow);}
+      14%{transform:scale(1.1); box-shadow:0 0 0 8px transparent;}
+      28%{transform:scale(1);}
+      42%{transform:scale(1.05);}
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+    .brand-name span { color: var(--teal); }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    /* EKG line */
+    .ekg-wrap {
+      width: 100%;
+      margin: 30px 0;
+      overflow: hidden;
+      height: 60px;
+      position: relative;
+    }
+    .ekg-track {
+      display: flex;
+      width: 200%;
+      animation: ekgScroll 4s linear infinite;
+    }
+    @keyframes ekgScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .ekg-track svg { width: 50%; height: 60px; flex-shrink: 0; }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .stat-card {
+      background: var(--teal-dim);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.5rem; font-weight: 700; color: var(--teal); }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+
+    /* Right panel - form */
+    .right-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 70px;
+      position: relative;
+      z-index: 1;
+      animation: slideRight 0.7s ease-out;
+    }
+    @keyframes slideRight { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+    .form-box { width: 100%; max-width: 420px; }
+    .form-box h2 {
+      font-family: var(--serif);
+      font-size: 2rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .form-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 38px; }
+    .field-group { margin-bottom: 22px; }
+    .field-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .field-wrap {
+      position: relative;
+    }
+    .field-wrap i {
+      position: absolute;
+      left: 16px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--teal);
+      font-size: 0.9rem;
+    }
+    .field-wrap input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px 14px 44px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.3s;
+    }
+    .field-wrap input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-dim);
+    }
+    .field-wrap input::placeholder { color: rgba(232,240,254,0.25); }
+    .btn-main {
+      width: 100%;
+      padding: 15px;
+      background: var(--teal);
+      color: #050d1a;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-main:hover {
+      background: #00e5cf;
+      box-shadow: 0 8px 25px rgba(0,200,180,0.4);
+      transform: translateY(-2px);
+    }
+    .divider {
+      display: flex; align-items: center; gap: 15px;
+      margin: 28px 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .divider::before, .divider::after {
+      content:''; flex:1;
+      height:1px; background: var(--border);
+    }
+    .btn-outline {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      padding: 13px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 12px;
+    }
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--teal-dim);
+      text-decoration: none;
+    }
+    .btn-outline i { color: var(--teal); }
+  </style>
+</head>
+<body>
+  <!-- Left Visual Panel -->
+  <div class="left-panel">
+    <div class="brand">
+      <div class="brand-icon"><i class="fas fa-heartbeat"></i></div>
+      <div class="brand-name">Neo<span>Cardio</span> AI</div>
+      <div class="brand-sub">Neonatal Cardiac Intelligence</div>
+    </div>
+    <div class="ekg-wrap">
+      <div class="ekg-track">
+        <svg viewBox="0 0 500 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline fill="none" stroke="#00c8b4" stroke-width="2"
+            points="0,30 40,30 50,20 60,40 70,30 120,30 130,5 140,55 150,30 200,30 210,22 220,38 230,30 280,30 290,20 300,40 310,30 360,30 370,5 380,55 390,30 440,30 450,22 460,38 470,30 500,30"/>
+        </svg>
+        <svg viewBox="0 0 500 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline fill="none" stroke="#00c8b4" stroke-width="2"
+            points="0,30 40,30 50,20 60,40 70,30 120,30 130,5 140,55 150,30 200,30 210,22 220,38 230,30 280,30 290,20 300,40 310,30 360,30 370,5 380,55 390,30 440,30 450,22 460,38 470,30 500,30"/>
+        </svg>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-val">98.4%</div>
+        <div class="stat-lbl">Detection Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">&lt;2s</div>
+        <div class="stat-lbl">Prediction Time</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">5+</div>
+        <div class="stat-lbl">ML Algorithms</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">IEEE</div>
+        <div class="stat-lbl">Published Research</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Form Panel -->
+  <div class="right-panel">
+    <div class="form-box">
+      <h2>Welcome back</h2>
+      <p>Sign in to access the neonatal cardiac monitoring dashboard</p>
+
+      <form method="POST">
+        {% csrf_token %}
+        <div class="field-group">
+          <label>Username</label>
+          <div class="field-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" name="username" placeholder="Enter your username" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Password</label>
+          <div class="field-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" name="password" placeholder="Enter your password" required>
+          </div>
+        </div>
+        <button type="submit" name="submit1" class="btn-main">
+          <i class="fas fa-sign-in-alt"></i> Sign In to Dashboard
+        </button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <a href="{% url 'Register1' %}" class="btn-outline">
+        <i class="fas fa-user-plus"></i> Create New Account
+      </a>
+      <a href="{% url 'serviceproviderlogin' %}" class="btn-outline">
+        <i class="fas fa-hospital-user"></i> Provider / Admin Portal
+      </a>
+    </div>
+  </div>
+</body>
+</html>
